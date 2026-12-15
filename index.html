@@ -45,7 +45,7 @@
   @media (max-width:720px){.links a{display:none}}
 
   /* HERO */
-  .hero{padding:90px 0 84px;display:grid;grid-template-columns:1.45fr 1fr;gap:56px;align-items:center}
+  .hero{padding-top:90px;padding-bottom:84px;display:grid;grid-template-columns:1.45fr 1fr;gap:56px;align-items:center}
   .hello{font-family:var(--mono);font-size:.9rem;color:var(--accent);margin-bottom:18px}
   h1{font-size:clamp(2.7rem,6.4vw,4.7rem);line-height:1;letter-spacing:-.035em;font-weight:700}
   h1 .soft{display:inline-block;margin-top:.25em;font-size:.55em;letter-spacing:-.02em;color:var(--muted);font-weight:400}
@@ -245,6 +245,40 @@
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  .m-only{display:none}
+  /* ===== Versión móvil: menos texto, más compacto ===== */
+  @media (max-width:640px){
+    body{font-size:16px}
+    .m-hide,
+    .project .feats,.project .role,.project .private,
+    .job .feats{display:none}
+    section{padding:56px 0}
+    .hero{padding-top:32px;padding-bottom:56px;gap:28px}
+    .lead{font-size:1.02rem;margin:18px 0 26px}
+    .sec-head{margin-bottom:26px}
+    .about{gap:28px}
+    .about p{font-size:1rem}
+    .project{padding:22px;gap:22px;margin-bottom:18px}
+    .project h3{font-size:1.5rem}
+    .project p{margin-bottom:12px}
+    .d-only{display:none!important}
+    .m-only{display:block!important}
+    .mock{aspect-ratio:4/3}
+    .phone{width:36cqw}
+    .f-ai{width:36cqw;bottom:5cqw}
+    .f-chart{width:28cqw;top:30cqw}
+    .browser{width:70cqw;transform:rotate(2deg) translateY(3cqw)}
+    .project:hover .browser{transform:rotate(0) translateY(2cqw)}
+    .f-cart{display:none}
+    .job{padding:22px}
+    .career{gap:36px}
+    .edu{gap:22px}
+    .stack{grid-template-columns:1fr 1fr;gap:10px}
+    .box{padding:16px}
+    .box h3{font-size:.95rem;margin-bottom:6px}
+    .box p{font-size:.85rem}
+    .contact{padding:64px 0}
+  }
 </style>
 </head>
 <body>
@@ -291,14 +325,14 @@
     <div class="about">
       <div class="reveal">
         <p>Estudié Ingeniería Informática en la UDC, en la rama de software, y estoy en la recta final del <b>Máster en Ingeniería Informática</b>, terminando mi TFM.</p>
-        <p>Me gusta formar parte de todo el proceso de crear una aplicación: el análisis de requisitos, el diseño de la arquitectura y de las interfaces, el desarrollo y la puesta en marcha. Disfruto especialmente de la parte de pensar y planificar, cuando se decide cómo va a ser el producto.</p>
+        <p class="m-hide">Me gusta formar parte de todo el proceso de crear una aplicación: el análisis de requisitos, el diseño de la arquitectura y de las interfaces, el desarrollo y la puesta en marcha. Disfruto especialmente de la parte de pensar y planificar, cuando se decide cómo va a ser el producto.</p>
         <p>Me interesa mucho explorar tecnologías nuevas, sobre todo las relacionadas con la <b>inteligencia artificial</b>, y descubrir cómo pueden mejorar lo que construyo. Me adapto rápido a herramientas y entornos nuevos y siempre tengo ganas de seguir aprendiendo.</p>
-        <p>Busco mi primer puesto como desarrollador, en un equipo del que aprender y al que aportar. Si crees que encajo, <a href="#contacto">hablemos</a>.</p>
+        <p class="m-hide">Busco mi primer puesto como desarrollador, en un equipo del que aprender y al que aportar. Si crees que encajo, <a href="#contacto">hablemos</a>.</p>
       </div>
       <div class="facts reveal">
         <div class="fact"><span>Dónde</span><span>A Coruña</span></div>
-        <div class="fact"><span>Estudios</span><span>Grado y Máster en Ing. Informática</span></div>
-        <div class="fact"><span>Me muevo en</span><span>Java · Spring · React</span></div>
+        <div class="fact m-hide"><span>Estudios</span><span>Grado y Máster en Ing. Informática</span></div>
+        <div class="fact m-hide"><span>Me muevo en</span><span>Java · Spring · React</span></div>
         <div class="fact"><span>Modalidad</span><span>Híbrido o teletrabajo</span></div>
         <div class="fact"><span>Carnet</span><span>B</span></div>      </div>
     </div>
@@ -314,7 +348,8 @@
         <span class="when">2025 – actualidad · TFM · En desarrollo</span>
         <h3>MindBalance</h3>
         <p class="tagline">Aplicación web de bienestar emocional con IA</p>
-        <p>Un diario personal que responde. Cada día el usuario cuenta cómo le ha ido y registra su ánimo, su sueño o su estrés. La IA lee la entrada, le da un feedback personalizado y la conecta con sus metas para proponerle pequeñas tareas que le ayuden a mejorar.</p>
+        <p class="m-only">Un diario personal con IA que analiza cada entrada y propone tareas según las metas del usuario, con un recorrido gamificado al estilo Duolingo.</p>
+        <p class="d-only">Un diario personal que responde. Cada día el usuario cuenta cómo le ha ido y registra su ánimo, su sueño o su estrés. La IA lee la entrada, le da un feedback personalizado y la conecta con sus metas para proponerle pequeñas tareas que le ayuden a mejorar.</p>
         <div class="feats">
           <div><span>01</span><p><b>IA generativa.</b> Gemini analiza cada entrada y genera tareas según las metas activas.</p></div>
           <div><span>02</span><p><b>Gamificación.</b> Las tareas avanzan por un camino al estilo Duolingo.</p></div>
@@ -371,7 +406,8 @@
         <span class="when">2024 – 2025 · TFG</span>
         <h3>Plataforma para marcas de ropa emergentes</h3>
         <p class="tagline">Marketplace web que conecta diseñadores emergentes con compradores</p>
-        <p>Un escaparate para marcas que están empezando. Muchos diseñadores pequeños no tienen dónde dar a conocer su ropa, así que la plataforma les da un espacio para publicar su catálogo, vender y recibir la opinión de la comunidad incluso antes de lanzar una prenda.</p>
+        <p class="m-only">Un escaparate donde diseñadores emergentes publican su catálogo, venden y reciben feedback de la comunidad antes de cada lanzamiento.</p>
+        <p class="d-only">Un escaparate para marcas que están empezando. Muchos diseñadores pequeños no tienen dónde dar a conocer su ropa, así que la plataforma les da un espacio para publicar su catálogo, vender y recibir la opinión de la comunidad incluso antes de lanzar una prenda.</p>
         <div class="feats">
           <div><span>01</span><p><b>Catálogo.</b> Cada diseñador gestiona sus productos e inventario desde su panel.</p></div>
           <div><span>02</span><p><b>Compra.</b> Los usuarios exploran las marcas y compran desde un carrito.</p></div>
@@ -428,7 +464,8 @@
           <span class="when">2026 · Prácticas</span>
           <h3>Desarrollador de software</h3>
           <p class="org">Altia</p>
-          <p>He participado en la migración de una aplicación de gestión de proyectos a una arquitectura nueva, con un backend y un frontend independientes. Un trabajo de entender a fondo algo que ya existe antes de reconstruirlo.</p>
+          <p class="m-only">Migración de una aplicación de gestión de proyectos a un nuevo backend y frontend, analizando a fondo la versión original.</p>
+          <p class="d-only">He participado en la migración de una aplicación de gestión de proyectos a una arquitectura nueva, con un backend y un frontend independientes. Un trabajo de entender a fondo algo que ya existe antes de reconstruirlo.</p>
           <div class="feats">
             <div><span>01</span><p><b>Análisis.</b> Estudio de la lógica de negocio y las validaciones de la aplicación original.</p></div>
             <div><span>02</span><p><b>Backend.</b> Desarrollo de la nueva API, funcionalidad a funcionalidad.</p></div>
