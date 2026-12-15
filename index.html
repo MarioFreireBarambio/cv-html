@@ -1,243 +1,527 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Currículum Mario Freire Barambio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f7f3ef;
-      --text: #3d3329;
-      --accent: #a68b6b;
-      --card: #fffdfb;
-      --border: #e4d8cc;
-      --hover: #f0e8df;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mario Freire Barambio · Ingeniero de software</title>
+<meta name="description" content="Ingeniero de software en A Coruña. Java, Spring Boot y React.">
+<meta property="og:title" content="Mario Freire Barambio · Ingeniero de software">
+<meta property="og:description" content="Ingeniero de software en A Coruña. Java, Spring Boot y React.">
+<meta property="og:image" content="foto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f1ea; --surface:#fbfaf5; --ink:#161513; --muted:#625e55; --line:#d9d4c7;
+    --accent:#d9480f; --accent-soft:#fbe4d6;
+    --radius:16px; --mono:'IBM Plex Mono',ui-monospace,monospace; --sans:'Bricolage Grotesque',system-ui,sans-serif;
+  }
+  [data-theme="dark"]{
+    --bg:#121110; --surface:#1b1a18; --ink:#efece4; --muted:#a29d92; --line:#2d2b27;
+    --accent:#ff7a3d; --accent-soft:#3a2216;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+  a{color:inherit}
+  ::selection{background:var(--accent);color:#fff}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.03em;color:var(--muted)}
 
-    body {
-      font-family: 'Quicksand', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 0;
-    }
+  /* NAV */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 85%,transparent);border-bottom:1px solid transparent;transition:border-color .3s}
+  nav.scrolled{border-color:var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:flex-end;height:62px}
+  .logo{font-family:var(--mono);font-weight:500;text-decoration:none;font-size:.95rem}
+  .links{display:flex;gap:26px;align-items:center}
+  .links a{text-decoration:none;font-size:.95rem;color:var(--muted);position:relative}
+  .links a::after{content:"";position:absolute;left:0;bottom:-3px;height:1.5px;width:0;background:var(--accent);transition:width .25s}
+  .links a:hover{color:var(--ink)}
+  .links a:hover::after,.links a.active::after{width:100%}
+  .links a.active{color:var(--ink)}
+  .theme{background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;cursor:pointer;color:var(--ink);display:grid;place-items:center;transition:transform .4s}
+  .theme:hover{transform:rotate(25deg)}
+  @media (max-width:720px){.links a{display:none}}
 
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 40px 20px;
-    }
+  /* HERO */
+  .hero{padding:90px 0 84px;display:grid;grid-template-columns:1.45fr 1fr;gap:56px;align-items:center}
+  .hello{font-family:var(--mono);font-size:.9rem;color:var(--accent);margin-bottom:18px}
+  h1{font-size:clamp(2.7rem,6.4vw,4.7rem);line-height:1;letter-spacing:-.035em;font-weight:700}
+  h1 .soft{display:inline-block;margin-top:.25em;font-size:.55em;letter-spacing:-.02em;color:var(--muted);font-weight:400}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:540px;margin:26px 0 34px}
+  .lead b{color:var(--ink);font-weight:500}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:500;text-decoration:none;font-size:.95rem;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+  .btn-primary{background:var(--ink);color:var(--bg)}
+  .btn-primary:hover{box-shadow:3px 3px 0 var(--accent)}
+  .btn-ghost{border:1px solid var(--ink)}
+  .btn svg{width:17px;height:17px}
 
-    .header {
-      text-align: center;
-      margin-bottom: 30px;
-    }
+  .portrait{position:relative;justify-self:center}
+  .portrait .frame{width:290px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--accent-soft);border:1px solid var(--line);display:grid;place-items:center;transform:rotate(2deg);transition:transform .5s}
+  .portrait:hover .frame{transform:rotate(0)}
+  .portrait img{width:100%;height:100%;object-fit:cover}
+  .portrait .initials{font-size:5rem;font-weight:700;color:var(--accent)}
+  .note{position:absolute;left:-46px;bottom:34px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-family:var(--mono);font-size:.78rem;transform:rotate(-3deg);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+  .note b{color:var(--accent);font-weight:500}
+  .note{min-width:190px;overflow:hidden}
+  #rot{display:inline-block;transition:opacity .35s ease,transform .35s ease}
+  #rot.out{opacity:0;transform:translateY(-8px)}
+  #rot.pre{opacity:0;transform:translateY(8px);transition:none}
+  @media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:56px}.portrait{order:-1;justify-self:start}.portrait .frame{width:180px}.note{left:auto;right:-150px;bottom:20px}}
 
-    .photo {
-      text-align: center;
-      margin: 30px 0 15px;
-    }
+  /* SECTIONS */
+  section{padding:86px 0;border-top:1px solid var(--line)}
+  .sec-head{margin-bottom:42px}
+  .sec-head .mono{display:block;margin-bottom:8px}
+  h2{font-size:clamp(1.8rem,3.6vw,2.5rem);letter-spacing:-.03em;line-height:1.1;font-weight:700}
 
-    .photo img {
-      width: 160px;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 4px solid var(--border);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    }
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:56px}
+  .about p{font-size:1.08rem;color:var(--muted);margin-bottom:16px}
+  .about p b{color:var(--ink);font-weight:500}
+  .about a{color:var(--accent)}
+  .facts{align-content:start;display:grid}
+  .fact{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .fact span:first-child{color:var(--muted)}
+  .fact span:last-child{text-align:right}
+  @media (max-width:860px){.about{grid-template-columns:1fr}}
 
-    h1 {
-      margin: 10px 0 5px;
-      font-size: 32px;
-      font-weight: 600;
-    }
+  /* PROJECTS */
+  .project{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:38px;margin-bottom:26px;transition:border-color .3s}
+  .project:hover{border-color:var(--ink)}
+  .project h3{font-size:1.85rem;letter-spacing:-.025em;line-height:1.15;margin:8px 0 12px}
+  .project p{color:var(--muted);margin-bottom:16px}
+  .project ul{list-style:none;display:grid;gap:7px;margin-bottom:22px}
+  .project li{padding-left:20px;position:relative;font-size:.96rem}
+  .project li::before{content:"–";position:absolute;left:0;color:var(--accent)}
+  .project .tagline{margin:-6px 0 18px;color:var(--ink);font-style:italic}
+  .project .private{font-family:var(--mono);font-size:.75rem;margin:10px 0 0;display:inline-flex;align-items:center;gap:6px}
+  .project .private::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .feats{margin:2px 0 20px}
+  .feats div{display:grid;grid-template-columns:30px 1fr;padding:9px 0;border-top:1px solid var(--line);font-size:.93rem;line-height:1.45;color:var(--muted);transition:padding .25s}
+  .feats div:last-child{border-bottom:1px solid var(--line)}
+  .feats div:hover{padding-left:6px}
+  .feats span{font-family:var(--mono);font-size:.75rem;color:var(--accent);padding-top:3px}
+  .feats b{color:var(--ink);font-weight:500}
+  .project .feats p{margin:0;color:var(--muted)}
+  .project .role{font-size:.95rem;color:var(--ink);margin-bottom:12px}
+  .project .feats{margin:2px 0 18px}
+  .project .feats div{grid-template-columns:20px 1fr;padding:4px 0;border:none!important}
+  .project .feats div:hover{padding-left:0}
+  .project .feats span{font-size:0;padding-top:0}
+  .project .feats span::before{content:"–";font-family:var(--sans);font-size:1rem;color:var(--accent)}
+  .stackline{font-family:var(--mono);font-size:.78rem;color:var(--muted);line-height:1.8}
+  .when{font-family:var(--mono);font-size:.78rem;color:var(--accent)}
+  @media (max-width:860px){.project{grid-template-columns:1fr;padding:26px}}
 
-    .subtitle {
-      font-style: italic;
-      color: #6e5f52;
-      margin-bottom: 25px;
-    }
+  /* Visual del proyecto: si existe la captura se muestra; si no, el dibujo */
+  .mock{container-type:inline-size;border-radius:12px;border:1px solid var(--line);aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;position:relative;
+    background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 14%,transparent) 1px,transparent 0) 0 0/18px 18px,var(--accent-soft)}
+  .mock > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5}
+  .float{position:absolute;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:3cqw;padding:2.6cqw 3cqw;box-shadow:0 2cqw 5cqw rgba(0,0,0,.12);font-size:2.5cqw;line-height:1.35;animation:float 5s ease-in-out infinite}
+  .float small{display:block;font-family:var(--mono);font-size:1.9cqw;color:var(--muted);margin-bottom:.6cqw}
+  @keyframes float{50%{transform:translateY(-1.6cqw)}}
 
-    .card {
-      background-color: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px 25px;
-      margin-bottom: 25px;
-      box-shadow: 2px 2px 10px rgba(80, 60, 40, 0.05);
-    }
+  /* --- MindBalance: móvil --- */
+  .phone{position:relative;z-index:2;width:44cqw;aspect-ratio:9/18.5;background:var(--surface);border:1.4cqw solid #1a1917;border-radius:7cqw;padding:3cqw 3cqw 0;display:flex;flex-direction:column;box-shadow:0 4cqw 9cqw rgba(0,0,0,.22);transform:rotate(-4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+  .project:hover .phone{transform:rotate(0) translateY(-1.5cqw)}
+  .ph-status{display:flex;justify-content:space-between;font-family:var(--mono);font-size:1.8cqw;color:var(--muted);margin-bottom:2.4cqw}
+  .ph-head{display:flex;justify-content:space-between;align-items:center}
+  .ph-head small{display:block;font-size:1.7cqw;color:var(--muted)}
+  .ph-head b{font-size:2.9cqw;letter-spacing:-.02em}
+  .streak{display:flex;align-items:center;gap:.6cqw;font-family:var(--mono);font-size:2.2cqw;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:.8cqw 1.6cqw;border-radius:99px}
+  .streak svg{width:2.4cqw;height:2.4cqw}
+  .ph-bar{height:1.3cqw;border-radius:99px;background:var(--line);margin:2.2cqw 0 1cqw;overflow:hidden}
+  .ph-bar i{display:block;height:100%;width:62%;background:var(--accent);border-radius:99px}
+  .ph-path{flex:1;position:relative;display:flex;flex-direction:column-reverse;justify-content:space-evenly;align-items:center}
+  .nd{position:relative;z-index:1;width:7.4cqw;height:7.4cqw;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;box-shadow:0 .9cqw 0 color-mix(in srgb,var(--accent) 55%,#000)}
+  .nd svg{width:3.4cqw;height:3.4cqw}
+  .nd.lock{background:var(--line);color:var(--muted);box-shadow:0 .9cqw 0 color-mix(in srgb,var(--line) 70%,#000)}
+  .nd.now{width:9.4cqw;height:9.4cqw;outline:.8cqw solid color-mix(in srgb,var(--accent) 30%,transparent);outline-offset:.8cqw;animation:ring 2.4s ease-in-out infinite}
+  @keyframes ring{50%{outline-offset:1.6cqw;outline-color:color-mix(in srgb,var(--accent) 10%,transparent)}}
+  .nd.now::after{content:"Hoy";position:absolute;left:115%;font-family:var(--mono);font-size:1.8cqw;color:var(--accent);background:var(--surface);border:1px solid var(--line);padding:.3cqw 1.2cqw;border-radius:99px;white-space:nowrap}
+  .nd:nth-child(2){transform:translateX(-7cqw)}.nd:nth-child(4){transform:translateX(7cqw)}.nd:nth-child(5){transform:translateX(-4cqw)}
+  .project:hover .nd:not(.lock){animation:hop .55s ease}
+  .project:hover .nd:nth-child(2){animation-delay:.08s}.project:hover .nd:nth-child(3){animation-delay:.16s}
+  @keyframes hop{40%{translate:0 -1.6cqw}}
+  .ph-nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:2cqw 0 2.4cqw;margin:0 -3cqw;color:var(--muted)}
+  .ph-nav svg{width:3.4cqw;height:3.4cqw}
+  .ph-nav .on{color:var(--accent)}
+  .f-ai{left:4cqw;bottom:9cqw;width:40cqw;transform-origin:left;animation-delay:-1s}
+  .f-ai .who{display:flex;align-items:center;gap:1.2cqw;margin-bottom:1cqw}
+  .f-ai .av{width:4.4cqw;height:4.4cqw;border-radius:50%;background:linear-gradient(135deg,var(--accent),#f2b33d);display:grid;place-items:center;color:#fff}
+  .f-ai .av svg{width:2.6cqw;height:2.6cqw}
+  .f-ai small{margin:0}
+  .f-chart{right:3cqw;top:40cqw;width:30cqw;animation-delay:-2.6s}
+  .f-chart svg{display:block;width:100%;height:auto}
+  .f-chart .up{font-family:var(--mono);font-size:2cqw;color:#2f9e5b}
 
-    .card h2 {
-      color: var(--accent);
-      border-bottom: 1px solid #ddd0c4;
-      padding-bottom: 6px;
-      margin-top: 0;
-    }
+  /* --- TFG: navegador --- */
+  .browser{position:relative;z-index:2;width:84cqw;background:var(--surface);border:1px solid var(--line);border-radius:2.6cqw;overflow:hidden;box-shadow:0 4cqw 9cqw rgba(0,0,0,.18);transform:rotate(2deg) translateY(-4cqw);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .project:hover .browser{transform:rotate(0) translateY(-5cqw)}
+  .br-bar{display:flex;align-items:center;gap:1.1cqw;padding:2cqw 2.4cqw;background:color-mix(in srgb,var(--line) 45%,var(--surface));border-bottom:1px solid var(--line)}
+  .br-bar i{width:1.8cqw;height:1.8cqw;border-radius:50%;background:#ef6a5e}
+  .br-bar i:nth-child(2){background:#f5bf4f}.br-bar i:nth-child(3){background:#61c454}
+  .url{margin-left:2cqw;flex:1;font-family:var(--mono);font-size:1.8cqw;color:var(--muted);background:var(--surface);border-radius:99px;padding:.7cqw 2.4cqw}
+  .br-nav{display:flex;align-items:center;gap:3cqw;padding:2.4cqw 3.4cqw;font-size:2cqw;color:var(--muted);border-bottom:1px solid var(--line)}
+  .br-nav b{color:var(--ink);font-size:2.8cqw;letter-spacing:-.03em;margin-right:auto}
+  .br-nav .hl{color:var(--accent);font-weight:500}
+  .br-nav svg{width:2.8cqw;height:2.8cqw;color:var(--ink)}
+  .br-hero{margin:2.6cqw 3.4cqw 0;padding:3cqw 3.4cqw;border-radius:2cqw;background:#1f1d1a;color:#f3efe6;display:flex;justify-content:space-between;align-items:center}
+  .br-hero b{font-size:3.4cqw;letter-spacing:-.03em;line-height:1.1}
+  .br-hero span{font-size:1.9cqw;background:var(--accent);color:#fff;padding:1cqw 2cqw;border-radius:99px;white-space:nowrap}
+  .br-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw;padding:2.6cqw 3.4cqw 3.4cqw}
+  .card .pic{aspect-ratio:4/5;border-radius:1.8cqw;display:grid;place-items:center;margin-bottom:1.2cqw}
+  .card .pic svg{width:58%;height:auto;transition:transform .5s}
+  .project:hover .card .pic svg{transform:scale(1.06) rotate(-3deg)}
+  .card .nm{display:block;font-size:1.9cqw;font-weight:500;line-height:1.2}
+  .card .by{display:block;font-size:1.6cqw;color:var(--muted)}
+  .card .pr{display:block;font-family:var(--mono);font-size:1.8cqw;margin-top:.4cqw}
+  .c1{background:#e8dccb}.c2{background:#d4dfd1}.c3{background:#f1d2c0}.c4{background:#dcd6ec}
+  .f-soon{right:3cqw;bottom:5cqw;width:34cqw;padding:2cqw;animation-delay:-1.8s}
+  .f-soon .pic{aspect-ratio:16/10;border-radius:1.8cqw;display:grid;place-items:center;margin:1.2cqw 0 1.4cqw}
+  .f-soon .pic svg{width:30%;height:auto}
+  .tag-soon{display:inline-block;font-family:var(--mono);font-size:1.7cqw;color:#fff;background:var(--ink);padding:.5cqw 1.4cqw;border-radius:99px}
+  .soon-row{display:flex;gap:3cqw;font-family:var(--mono);font-size:2cqw;color:var(--muted)}
+  .soon-row span{display:flex;align-items:center;gap:.8cqw}
+  .soon-row svg{width:2.6cqw;height:2.6cqw}
+  .soon-row .heart{color:#e0445a}
+  .f-cart{left:3cqw;bottom:9cqw;display:flex;align-items:center;gap:1.4cqw;font-size:2.2cqw;font-weight:500;animation-delay:-3.2s}
+  .f-cart .ok{width:4cqw;height:4cqw;border-radius:50%;background:#2f9e5b;color:#fff;display:grid;place-items:center}
+  .f-cart .ok svg{width:2.4cqw;height:2.4cqw}
 
-    details {
-      margin-bottom: 15px;
-      border-radius: 6px;
-      overflow: hidden;
-    }
+  /* TIMELINE */
+  .tl{display:grid;grid-template-columns:190px 1fr;gap:32px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .tl:last-child{border-bottom:none}
+  .tl h3{font-size:1.25rem;letter-spacing:-.015em}
+  .tl .org{color:var(--accent);margin-bottom:6px}
+  .tl p{color:var(--muted)}
+  @media (max-width:720px){.tl{grid-template-columns:1fr;gap:4px}}
 
-    summary {
-      font-weight: 600;
-      font-size: 16px;
-      padding: 10px 15px;
-      background-color: #f3ece5;
-      cursor: pointer;
-      border: 1px solid #ddd0c4;
-    }
+  /* CAREER */
+  .career{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start}
+  .col-title{display:block;font-family:var(--mono);font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+  .job{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:border-color .3s}
+  .job:hover{border-color:var(--ink)}
+  .job h3,.edu h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.25;margin-top:4px}
+  .org{color:var(--accent);margin:2px 0 12px}
+  .job > p:not(.org){color:var(--muted);margin-bottom:16px}
+  .feats p{margin:0;color:var(--muted)}
+  .edu{border-left:2px solid var(--line);padding-left:24px;display:grid;gap:30px}
+  .edu-item{position:relative}
+  .edu-item::before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .edu-item:first-child::before{background:var(--accent)}
+  .edu-item p:not(.org){color:var(--muted);font-size:.96rem}
+  .edu-item a{color:var(--accent);text-decoration:none;white-space:nowrap}
+  .edu-item a:hover{text-decoration:underline}
+  @media (max-width:860px){.career{grid-template-columns:1fr}}
 
-    summary:hover {
-      background-color: var(--hover);
-    }
+  /* STACK */
+  .stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .25s,border-color .25s}
+  .box:hover{transform:translateY(-4px);border-color:var(--ink)}
+  .box h3{font-size:1.05rem;margin-bottom:10px}
+  .box p{color:var(--muted);font-size:.96rem}
 
-    details[open] summary {
-      border-bottom: 1px solid #ddd0c4;
-      border-radius: 6px 6px 0 0;
-    }
+  /* CONTACT */
+  .contact{padding:100px 0}
+  .contact h2{font-size:clamp(2.2rem,6vw,4rem);margin:10px 0 18px}
+  .contact p{color:var(--muted);max-width:520px;margin-bottom:30px}
+  .mail{font-size:clamp(1.15rem,2.8vw,1.7rem);font-weight:500;text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/100% 2px no-repeat;padding-bottom:4px;transition:background-size .3s}
+  .mail:hover{background-size:100% 100%;color:#fff}
+  .contact .cta{margin-top:36px}
+  footer{border-top:1px solid var(--line);padding:26px 0;font-size:.85rem;color:var(--muted);font-family:var(--mono)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
-    details div {
-      background-color: #fffdfb;
-      padding: 12px 20px;
-      border: 1px solid #ddd0c4;
-      border-top: none;
-    }
-
-    ul {
-      padding-left: 20px;
-      margin: 8px 0;
-    }
-
-    li {
-      margin-bottom: 6px;
-    }
-
-    .info p {
-      margin: 6px 0;
-    }
-
-    @media (max-width: 600px) {
-      .container {
-        padding: 20px 10px;
-      }
-
-      h1 {
-        font-size: 26px;
-      }
-    }
-  </style>
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <div class="container">
 
-    <div class="photo">
-      <img src="foto.JPG" alt="Foto de Mario Freire" />
+<nav id="nav">
+  <div class="wrap">
+    <div class="links">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#contacto">Contacto</a>
+      <button class="theme" id="theme" aria-label="Cambiar tema">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
     </div>
-
-    <div class="header">
-      <h1>Mario Freire Barambio</h1>
-      <p class="subtitle">Con muchas ganas de aprender, mejorar cada día y poner en práctica todo lo aprendido para crecer tanto personal como profesionalmente.</p>
-    </div>
-
-    <div class="card">
-      <h2>Sobre mí</h2>
-      <p>Soy estudiante de Ingeniería Informática especializado en desarrollo de software. Me esfuerzo por aplicar buenas prácticas de programación, aprender de cada proyecto y construir soluciones útiles. Me interesa la tecnología como herramienta para generar impacto real, y valoro especialmente los entornos donde se trabaja con rigor, colaboración y mejora continua.</p>
-    </div>
-
-    <div class="card">
-      <h2>Información de contacto</h2>
-      <p><strong>Email:</strong> freirebarambiomario@gmail.com</p>
-      <p><strong>Teléfono:</strong> 685 706 317</p>
-      <p><strong>Ubicación:</strong> A Coruña, España</p>
-    </div>
-
-    <div class="card">
-      <h2>Formación académica</h2>
-      <details>
-        <summary>Grado en Ingeniería Informática</summary>
-        <div>
-          <ul>
-            <li>Universidad de A Coruña (FIC)</li>
-            <li>2022–2025 (completado en 4 años)</li>
-            <li>Rama de desarrollo de software</li>
-          </ul>
-        </div>
-      </details>
-      <details>
-        <summary>Objetivos formativos</summary>
-        <div>
-          <ul>
-            <li>Interés en cursar el Máster Universitario en Ingeniería Informática (MUEI)</li>
-          </ul>
-        </div>
-      </details>
-    </div>
-
-    <div class="card">
-      <h2>Proyectos destacados</h2>
-      <details>
-        <summary>Trabajo de Fin de Grado</summary>
-        <div>
-          <p>Aplicación web para promover marcas emergentes de ropa. La plataforma permite a diseñadores sin recursos dar a conocer sus productos, gestionar catálogos y recibir feedback mediante una sección de productos en desarrollo (“Coming Soon”) con likes y comentarios de los usuarios.</p>
-        </div>
-      </details>
-    </div>
-
-    <div class="card">
-      <h2>Habilidades técnicas</h2>
-      <details>
-        <summary>Lenguajes y frameworks</summary>
-        <div>
-          <ul>
-            <li>Java, JavaScript, HTML, CSS, SQL</li>
-            <li>Spring Boot, React, Redux</li>
-          </ul>
-        </div>
-      </details>
-      <details>
-        <summary>Bases de datos y arquitectura</summary>
-        <div>
-          <ul>
-            <li>PostgreSQL, MySQL (nivel medio)</li>
-            <li>API REST, patrón MVC</li>
-          </ul>
-        </div>
-      </details>
-      <details>
-        <summary>Herramientas de desarrollo</summary>
-        <div>
-          <ul>
-            <li>Git, GitHub, VSCode, Postman, Maven, NPM</li>
-          </ul>
-        </div>
-      </details>
-      <details>
-        <summary>Otras tecnologías</summary>
-        <div>
-          <ul>
-            <li>Bootstrap, JWT, Taiga, Balsamiq</li>
-          </ul>
-        </div>
-      </details>
-    </div>
-
-    <div class="card">
-      <h2>Idiomas</h2>
-      <details>
-        <summary>Nivel actual</summary>
-        <div>
-          <ul>
-            <li>Español: Nativo</li>
-            <li>Inglés: Nivel intermedio (B2, en preparación)</li>
-          </ul>
-        </div>
-      </details>
-    </div>
-
   </div>
+</nav>
+
+<header class="wrap hero">
+  <div>
+    <p class="hello">Hola, soy</p>
+    <h1>Mario Freire Barambio<br><span class="soft">Ingeniero de software full&#8209;stack</span></h1>
+    <p class="lead">Graduado en Ingeniería Informática por la UDC, terminando el <b>Máster en Ingeniería Informática</b> y con experiencia en prácticas en <b>Altia</b>. Trabajo sobre todo con Java, Spring Boot y React.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="cv.pdf" download="CV_Mario_Freire_Barambio.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar CV</a>      <a class="btn btn-ghost" href="https://www.linkedin.com/in/mario-freire-barambio/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/MarioFreireBarambio" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+    </div>
+  </div>
+  <div class="portrait">
+    <div class="frame">
+      <img src="foto.jpg" alt="Mario Freire Barambio" onerror="this.remove();document.getElementById('ini').hidden=false">
+      <span class="initials" id="ini" hidden>MF</span>
+    </div>
+    <div class="note" aria-live="polite"><span id="rot">desde <b>A Coruña</b></span></div>
+  </div>
+</header>
+
+<section id="sobre-mi">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Sobre mí</h2></div>
+    <div class="about">
+      <div class="reveal">
+        <p>Estudié Ingeniería Informática en la UDC, en la rama de software, y estoy en la recta final del <b>Máster en Ingeniería Informática</b>, terminando mi TFM.</p>
+        <p>Me gusta formar parte de todo el proceso de crear una aplicación: el análisis de requisitos, el diseño de la arquitectura y de las interfaces, el desarrollo y la puesta en marcha. Disfruto especialmente de la parte de pensar y planificar, cuando se decide cómo va a ser el producto.</p>
+        <p>Me interesa mucho explorar tecnologías nuevas, sobre todo las relacionadas con la <b>inteligencia artificial</b>, y descubrir cómo pueden mejorar lo que construyo. Me adapto rápido a herramientas y entornos nuevos y siempre tengo ganas de seguir aprendiendo.</p>
+        <p>Busco mi primer puesto como desarrollador, en un equipo del que aprender y al que aportar. Si crees que encajo, <a href="#contacto">hablemos</a>.</p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><span>Dónde</span><span>A Coruña</span></div>
+        <div class="fact"><span>Estudios</span><span>Grado y Máster en Ing. Informática</span></div>
+        <div class="fact"><span>Me muevo en</span><span>Java · Spring · React</span></div>
+        <div class="fact"><span>Modalidad</span><span>Híbrido o teletrabajo</span></div>
+        <div class="fact"><span>Carnet</span><span>B</span></div>      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="mono">proyectos</span><h2>Cosas que he construido</h2></div>
+
+    <article class="project reveal">
+      <div>
+        <span class="when">2025 – actualidad · TFM · En desarrollo</span>
+        <h3>MindBalance</h3>
+        <p class="tagline">Aplicación web de bienestar emocional con IA</p>
+        <p>Un diario personal que responde. Cada día el usuario cuenta cómo le ha ido y registra su ánimo, su sueño o su estrés. La IA lee la entrada, le da un feedback personalizado y la conecta con sus metas para proponerle pequeñas tareas que le ayuden a mejorar.</p>
+        <div class="feats">
+          <div><span>01</span><p><b>IA generativa.</b> Gemini analiza cada entrada y genera tareas según las metas activas.</p></div>
+          <div><span>02</span><p><b>Gamificación.</b> Las tareas avanzan por un camino al estilo Duolingo.</p></div>
+          <div><span>03</span><p><b>Estadísticas.</b> Evolución diaria, semanal y mensual del bienestar.</p></div>
+          <div><span>04</span><p><b>Biblioteca.</b> Recursos sobre salud mental con búsqueda en Elasticsearch.</p></div>
+        </div>
+        <p class="role">Proyecto individual, de los requisitos al despliegue.</p>
+        <p class="stackline">Java · Spring Boot · Spring Security · PostgreSQL · Elasticsearch · React · Tailwind · Gemini API · Docker</p>
+        <p class="private">Código privado · Demo disponible bajo petición</p>
+      </div>
+      <div class="mock">
+        <!-- Guarda una captura como mindbalance.png y se mostrará en lugar del dibujo -->
+        <img src="mindbalance.png" alt="Captura de MindBalance" onerror="this.remove()">
+        <div class="phone" aria-hidden="true">
+          <div class="ph-status"><span>9:41</span><span>●●●</span></div>
+          <div class="ph-head">
+            <div><small>Meta activa</small><b>Dormir mejor</b></div>
+            <span class="streak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3.5-1.5 5-1.5 7.5 0 1.4 1 2.5 2.3 2.5 1.6 0 2.2-1.4 2.2-3 2.3 1.8 3.5 4.3 3.5 6.8A6.5 6.5 0 0 1 12 22a6.5 6.5 0 0 1-6.5-6.2C5.5 10 12 7 12 2z"/></svg>6</span>
+          </div>
+          <div class="ph-bar"><i></i></div>
+          <div class="ph-path">
+            <span class="nd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span class="nd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span class="nd now"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+            <span class="nd lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+            <span class="nd lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          </div>
+          <div class="ph-nav">
+            <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+          </div>
+        </div>
+        <div class="float f-ai" aria-hidden="true">
+          <div class="who"><span class="av"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg></span><small>Análisis de tu entrada</small></div>
+          Esta semana has dormido mejor. Hoy toca otra vez la respiración antes de dormir.
+        </div>
+        <div class="float f-chart" aria-hidden="true">
+          <small>Ánimo · 7 días</small>
+          <svg viewBox="0 0 100 40" fill="none">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 30 L16 26 L33 31 L50 20 L66 22 L83 12 L100 8 L100 40 L0 40 Z" fill="url(#g1)"/>
+            <path d="M0 30 L16 26 L33 31 L50 20 L66 22 L83 12 L100 8" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="100" cy="8" r="3" fill="var(--accent)"/>
+          </svg>
+          <span class="up">▲ 18% vs. semana anterior</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div>
+        <span class="when">2024 – 2025 · TFG</span>
+        <h3>Plataforma para marcas de ropa emergentes</h3>
+        <p class="tagline">Marketplace web que conecta diseñadores emergentes con compradores</p>
+        <p>Un escaparate para marcas que están empezando. Muchos diseñadores pequeños no tienen dónde dar a conocer su ropa, así que la plataforma les da un espacio para publicar su catálogo, vender y recibir la opinión de la comunidad incluso antes de lanzar una prenda.</p>
+        <div class="feats">
+          <div><span>01</span><p><b>Catálogo.</b> Cada diseñador gestiona sus productos e inventario desde su panel.</p></div>
+          <div><span>02</span><p><b>Compra.</b> Los usuarios exploran las marcas y compran desde un carrito.</p></div>
+          <div><span>03</span><p><b>Coming Soon.</b> Likes y comentarios sobre prendas que aún no han salido a la venta.</p></div>
+          <div><span>04</span><p><b>Responsive.</b> Interfaz adaptada a cualquier pantalla con React y Bootstrap.</p></div>
+        </div>
+        <p class="role">Proyecto individual, desarrollado con Scrum en sprints de 2–3 semanas.</p>
+        <p class="stackline">Java · Spring Boot · PostgreSQL · JWT · React · Redux · Bootstrap · Taiga</p>
+        <p class="private">Código disponible bajo petición</p>
+      </div>
+      <div class="mock">
+        <img src="marketplace.png" alt="Captura de la plataforma" onerror="this.remove()">
+        <div class="browser" aria-hidden="true">
+          <div class="br-bar"><i></i><i></i><i></i><span class="url">emergentes.shop</span></div>
+          <div class="br-nav">
+            <b>emergente.</b><span>Novedades</span><span>Diseñadores</span><span class="hl">Coming Soon</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          </div>
+          <div class="br-hero"><b>Colección<br>de invierno</b><span>Ver marcas →</span></div>
+          <div class="br-grid">
+            <div class="card"><div class="pic c1"><svg viewBox="0 0 40 44"><path d="M12 6Q20 0 28 6L38 12 34 22 31 20V42H9V20L6 22 2 12Z" fill="#8a6a48"/><path d="M15 6Q20 13 25 6M14 32h12" stroke="#00000030" stroke-width="1.6" fill="none"/></svg></div>
+              <span class="nm">Sudadera Orzán</span><span class="by">Atelier Mar</span><span class="pr">42 €</span></div>
+            <div class="card"><div class="pic c2"><svg viewBox="0 0 40 44"><path d="M13 4Q20 9 27 4L38 10 34 18 30 16V42H10V16L6 18 2 10Z" fill="#4f6b4a"/><circle cx="25" cy="15" r="2" fill="#00000030"/></svg></div>
+              <span class="nm">Camiseta Rías</span><span class="by">Fío Studio</span><span class="pr">24 €</span></div>
+            <div class="card"><div class="pic c3"><svg viewBox="0 0 40 44"><path d="M13 4Q20 8 27 4L36 9 39 34H33L31 18V42H9V18L7 34H1L4 9Z" fill="#b45a34"/><path d="M20 8V42" stroke="#00000035" stroke-width="1.4"/></svg></div>
+              <span class="nm">Chaqueta Breixo</span><span class="by">Nordés</span><span class="pr">79 €</span></div>
+          </div>
+        </div>
+        <div class="float f-soon" aria-hidden="true">
+          <span class="tag-soon">Coming Soon</span>
+          <div class="pic c4"><svg viewBox="0 0 40 44"><path d="M15 3H25L24 12 33 42H7L16 12Z" fill="#6a5a9a"/><path d="M16 12h8" stroke="#00000035" stroke-width="1.6"/></svg></div>
+          <div class="soon-row">
+            <span class="heart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>128</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>24</span>
+          </div>
+        </div>
+        <div class="float f-cart" aria-hidden="true">
+          <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          Añadido al carrito
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Experiencia y formación</h2></div>
+    <div class="career">
+
+      <div class="reveal">
+        <span class="col-title">Experiencia</span>
+        <article class="job">
+          <span class="when">2026 · Prácticas</span>
+          <h3>Desarrollador de software</h3>
+          <p class="org">Altia</p>
+          <p>He participado en la migración de una aplicación de gestión de proyectos a una arquitectura nueva, con un backend y un frontend independientes. Un trabajo de entender a fondo algo que ya existe antes de reconstruirlo.</p>
+          <div class="feats">
+            <div><span>01</span><p><b>Análisis.</b> Estudio de la lógica de negocio y las validaciones de la aplicación original.</p></div>
+            <div><span>02</span><p><b>Backend.</b> Desarrollo de la nueva API, funcionalidad a funcionalidad.</p></div>
+            <div><span>03</span><p><b>Frontend.</b> Construcción de la nueva interfaz sobre cada parte ya terminada.</p></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="reveal">
+        <span class="col-title">Formación</span>
+        <div class="edu">
+          <div class="edu-item">
+            <span class="when">2025 – actualidad</span>
+            <h3>Máster Universitario en Ingeniería Informática</h3>
+            <p class="org">Universidade da Coruña · FIC</p>
+            <p>En la recta final, terminando el TFM. <a href="#proyectos">Ver MindBalance ↑</a></p>
+          </div>
+          <div class="edu-item">
+            <span class="when">2022 – 2025</span>
+            <h3>Grado en Ingeniería Informática</h3>
+            <p class="org">Universidade da Coruña · FIC</p>
+            <p>Rama de Ingeniería del Software, completado en cuatro años. <a href="#proyectos">Ver TFG ↑</a></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="mono">herramientas</span><h2>Con qué trabajo</h2></div>
+    <div class="stack">
+      <div class="box reveal"><h3>Backend</h3><p>Java, Spring Boot, Spring Security, JPA, APIs REST, JWT</p></div>
+      <div class="box reveal"><h3>Frontend</h3><p>React, Redux, JavaScript, Tailwind, Bootstrap</p></div>
+      <div class="box reveal"><h3>Datos</h3><p>PostgreSQL, MySQL, Elasticsearch</p></div>
+      <div class="box reveal"><h3>Día a día</h3><p>Git, GitHub, Docker, Maven, Postman, Taiga</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="wrap reveal">
+    <span class="mono">contacto</span>
+    <h2>¿Hablamos?</h2>
+    <p>Si tienes una oferta, un proyecto o simplemente quieres comentar algo de lo que hay por aquí, escríbeme.</p>
+    <a class="mail" href="mailto:freirebarambiomario@gmail.com">freirebarambiomario@gmail.com</a>
+    <div class="cta">
+      <a class="btn btn-primary" href="cv.pdf" download>Descargar CV</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/mario-freire-barambio/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/MarioFreireBarambio" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Mario Freire Barambio</span>
+    <span>A Coruña · diciembre 2026</span>
+  </div>
+</footer>
+
+<script>
+  // Tema claro/oscuro
+  const root = document.documentElement, btn = document.getElementById('theme');
+  let saved = null; try { saved = localStorage.getItem('theme'); } catch(e) {}
+  if (saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme = 'dark';
+  btn.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    root.dataset.theme = dark ? 'dark' : '';
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch(e) {}
+  });
+
+  // Aparición al hacer scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Borde del menú al bajar y sección activa
+  const nav = document.getElementById('nav');
+  const links = [...document.querySelectorAll('.links a')];
+  addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', scrollY > 10);
+    let current = '';
+    document.querySelectorAll('section[id]').forEach(s => { if (scrollY >= s.offsetTop - 120) current = s.id; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }, {passive:true});
+  // Notita de la foto que va cambiando
+  const msgs = ['desde <b>A Coruña</b>', '<b>híbrido</b> o <b>remoto</b>', 'buscando mi <b>primer empleo</b>'];
+  const rot = document.getElementById('rot'); let mi = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+    rot.classList.add('out');
+    setTimeout(() => {
+      mi = (mi + 1) % msgs.length; rot.innerHTML = msgs[mi];
+      rot.classList.remove('out'); rot.classList.add('pre');
+      void rot.offsetWidth; rot.classList.remove('pre');
+    }, 350);
+  }, 2800);
+</script>
 </body>
 </html>
