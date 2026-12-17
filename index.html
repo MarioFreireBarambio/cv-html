@@ -242,15 +242,15 @@
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
   /* ===== Escritorio: cada sección cabe en pantalla aunque la pantalla sea baja ===== */
   @media (min-width:861px){
-    html{font-size:clamp(13px,2vh,16px)}
+    html{font-size:clamp(14px,2.2vh,16px)}
     body{line-height:1.55}
     .project ul{gap:4px;margin-bottom:16px}
     .project .tagline{margin:-6px 0 12px}
     body{font-size:1.0625rem}
-    section{padding:clamp(40px,7.5vh,86px) 0}
+    section{padding:clamp(36px,6.5vh,86px) 0}
     .sec-head{margin-bottom:clamp(20px,4vh,42px)}
-    .project{padding:clamp(22px,4.5vh,38px);gap:clamp(28px,5vh,44px);margin-bottom:clamp(16px,3vh,26px)}
-    .mock{width:100%;max-width:min(100%,66vh);justify-self:center}
+    .project{grid-template-columns:1.2fr .8fr;padding:clamp(22px,4.5vh,38px);gap:clamp(28px,5vh,44px);margin-bottom:clamp(16px,3vh,26px)}
+    .mock{width:100%;max-width:min(100%,60vh);justify-self:center}
     .job{padding:clamp(20px,4vh,30px)}
     .edu{gap:clamp(18px,3.5vh,30px)}
     .fact{padding:clamp(8px,1.6vh,13px) 0}
