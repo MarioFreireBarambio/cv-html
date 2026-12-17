@@ -240,21 +240,20 @@
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-  /* ===== Escritorio: cada sección cabe en pantalla aunque la pantalla sea baja ===== */
+  /* ===== Escritorio: Sobre mí y Experiencia ocupan una pantalla y caben justas ===== */
   @media (min-width:861px){
-    html{font-size:clamp(14px,2.2vh,16px)}
-    body{line-height:1.55}
-    .project ul{gap:4px;margin-bottom:16px}
-    .project .tagline{margin:-6px 0 12px}
-    body{font-size:1.0625rem}
-    section{padding:clamp(36px,6.5vh,86px) 0}
-    .sec-head{margin-bottom:clamp(20px,4vh,42px)}
-    .project{grid-template-columns:1.2fr .8fr;padding:clamp(22px,4.5vh,38px);gap:clamp(28px,5vh,44px);margin-bottom:clamp(16px,3vh,26px)}
-    .mock{width:100%;max-width:min(100%,60vh);justify-self:center}
-    .job{padding:clamp(20px,4vh,30px)}
-    .edu{gap:clamp(18px,3.5vh,30px)}
-    .fact{padding:clamp(8px,1.6vh,13px) 0}
-    .contact{padding:clamp(56px,11vh,100px) 0}
+    #sobre-mi,#experiencia{min-height:calc(100vh - 62px);min-height:calc(100svh - 62px);display:flex;align-items:center;padding:clamp(32px,6vh,48px) 0}
+    #sobre-mi > .wrap,#experiencia > .wrap{width:100%}
+  }
+  @media (min-width:861px) and (max-height:860px){
+    #experiencia > .wrap{zoom:.94}
+  }
+  @media (min-width:861px) and (max-height:740px){
+    #experiencia > .wrap{zoom:.9}
+  }
+  @media (min-width:861px) and (max-height:640px){
+    #sobre-mi > .wrap{zoom:.86}
+    #experiencia > .wrap{zoom:.78}
   }
   .m-only{display:none}
   /* ===== Versión móvil: menos texto, más compacto ===== */
