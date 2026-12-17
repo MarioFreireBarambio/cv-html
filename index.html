@@ -67,17 +67,16 @@
   }
 
   .portrait{position:relative;justify-self:center}
-  .portrait .frame{width:290px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--accent-soft);border:1px solid var(--line);display:grid;place-items:center;transform:rotate(2deg);transition:transform .5s}
-  .portrait:hover .frame{transform:rotate(0)}
-  .portrait img{width:100%;height:100%;object-fit:cover}
-  .portrait .initials{font-size:5rem;font-weight:700;color:var(--accent)}
-  .note{position:absolute;left:-46px;bottom:34px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-family:var(--mono);font-size:.78rem;transform:rotate(-3deg);box-shadow:0 8px 24px rgba(0,0,0,.07)}
-  .note b{color:var(--accent);font-weight:500}
-  .note{min-width:190px;overflow:hidden}
-  #rot{display:inline-block;transition:opacity .35s ease,transform .35s ease}
-  #rot.out{opacity:0;transform:translateY(-8px)}
-  #rot.pre{opacity:0;transform:translateY(8px);transition:none}
-  @media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:56px}.portrait{order:-1;justify-self:start}.portrait .frame{width:180px}.note{left:auto;right:-150px;bottom:20px}}
+  .photo{position:relative;width:300px;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+    background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 12%,transparent) 1px,transparent 0) 0 0/16px 16px,var(--accent-soft);
+    box-shadow:14px 14px 0 color-mix(in srgb,var(--ink) 8%,transparent);transition:box-shadow .4s}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;transform-origin:bottom center;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .portrait:hover .photo img{transform:scale(1.035)}
+  .portrait:hover .photo{box-shadow:18px 18px 0 color-mix(in srgb,var(--accent) 22%,transparent)}
+  .status{display:inline-flex;align-items:center;gap:9px;font-size:.88rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 12px;margin-bottom:22px}
+  .status i{width:8px;height:8px;border-radius:50%;background:#2f9e5b;box-shadow:0 0 0 0 rgba(47,158,91,.5);animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(47,158,91,0)}100%{box-shadow:0 0 0 0 rgba(47,158,91,0)}}
+  @media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:56px}.portrait{order:-1;justify-self:start}.photo{width:180px;border-radius:18px;box-shadow:9px 9px 0 color-mix(in srgb,var(--ink) 8%,transparent)}}
 
   /* SECTIONS */
   section{padding:86px 0;border-top:1px solid var(--line)}
@@ -299,7 +298,7 @@
 
 <header class="wrap hero">
   <div>
-    <p class="hello">Hola, soy</p>
+    <p class="status"><i></i>Disponible · buscando mi primer empleo</p>
     <h1>Mario Freire Barambio<br><span class="soft">Ingeniero de software full&#8209;stack</span></h1>
     <p class="lead">Graduado en Ingeniería Informática por la UDC, terminando el <b>Máster en Ingeniería Informática</b> y con experiencia en prácticas en <b>Altia</b>. Trabajo sobre todo con Java, Spring Boot y React.</p>
     <div class="cta">
@@ -311,11 +310,9 @@
     </div>
   </div>
   <div class="portrait">
-    <div class="frame">
-      <img src="foto.jpg" alt="Mario Freire Barambio" onerror="this.remove();document.getElementById('ini').hidden=false">
-      <span class="initials" id="ini" hidden>MF</span>
+    <div class="photo">
+      <img src="foto-recorte.png" alt="Mario Freire Barambio" onerror="this.src='foto.jpg';this.onerror=null">
     </div>
-    <div class="note" aria-live="polite"><span id="rot">desde <b>A Coruña</b></span></div>
   </div>
 </header>
 
@@ -404,7 +401,7 @@
     <article class="project reveal">
       <div>
         <span class="when">2024 – 2025 · TFG</span>
-        <h3>Plataforma para marcas de ropa emergentes</h3>
+        <h3>UrbanFits</h3>
         <p class="tagline">Marketplace web que conecta diseñadores emergentes con compradores</p>
         <p class="m-only">Un escaparate donde diseñadores emergentes publican su catálogo, venden y reciben feedback de la comunidad antes de cada lanzamiento.</p>
         <p class="d-only">Un escaparate para marcas que están empezando. Muchos diseñadores pequeños no tienen dónde dar a conocer su ropa, así que la plataforma les da un espacio para publicar su catálogo, vender y recibir la opinión de la comunidad incluso antes de lanzar una prenda.</p>
@@ -421,9 +418,9 @@
       <div class="mock">
         <img src="marketplace.png" alt="Captura de la plataforma" onerror="this.remove()">
         <div class="browser" aria-hidden="true">
-          <div class="br-bar"><i></i><i></i><i></i><span class="url">emergentes.shop</span></div>
+          <div class="br-bar"><i></i><i></i><i></i><span class="url">urbanfits.shop</span></div>
           <div class="br-nav">
-            <b>emergente.</b><span>Novedades</span><span>Diseñadores</span><span class="hl">Coming Soon</span>
+            <b>UrbanFits</b><span>Novedades</span><span>Diseñadores</span><span class="hl">Coming Soon</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
           </div>
           <div class="br-hero"><b>Colección<br>de invierno</b><span>Ver marcas →</span></div>
@@ -487,7 +484,7 @@
             <span class="when">2022 – 2025</span>
             <h3>Grado en Ingeniería Informática</h3>
             <p class="org">Universidade da Coruña · FIC</p>
-            <p>Rama de Ingeniería del Software, completado en cuatro años. <a href="#proyectos">Ver TFG ↑</a></p>
+            <p>Rama de Ingeniería del Software. <a href="#proyectos">Ver UrbanFits ↑</a></p>
           </div>
         </div>
       </div>
@@ -555,17 +552,6 @@
     document.querySelectorAll('section[id]').forEach(s => { if (scrollY >= s.offsetTop - 120) current = s.id; });
     links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
   }, {passive:true});
-  // Notita de la foto que va cambiando
-  const msgs = ['desde <b>A Coruña</b>', '<b>híbrido</b> o <b>remoto</b>', 'buscando mi <b>primer empleo</b>'];
-  const rot = document.getElementById('rot'); let mi = 0;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
-    rot.classList.add('out');
-    setTimeout(() => {
-      mi = (mi + 1) % msgs.length; rot.innerHTML = msgs[mi];
-      rot.classList.remove('out'); rot.classList.add('pre');
-      void rot.offsetWidth; rot.classList.remove('pre');
-    }, 350);
-  }, 2800);
 </script>
 </body>
 </html>
